@@ -1,0 +1,45 @@
+services:
+  mariadb:
+    image: mariadb
+    container_name: domjudge-mariadb
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_USER=domjudge
+      - MYSQL_PASSWORD=djpassword
+      - MYSQL_DATABASE=domjudge
+    command: --max-connections=1000 --max-allowed-packet=512M
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  domserver:
+    image: domjudge/domserver:latest
+    container_name: domjudge-domserver
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - mariadb
+    environment:
+      - MYSQL_HOST=mariadb
+      - MYSQL_USER=domjudge
+      - MYSQL_PASSWORD=djpassword
+      - MYSQL_DATABASE=domjudge
+      - MYSQL_ROOT_PASSWORD=rootpassword
+
+  judgehost:
+    image: domjudge/judgehost:latest
+    container_name: domjudge-judgehost
+    restart: always
+    privileged: true
+    depends_on:
+      - domserver
+    environment:
+      - DOMSERVER_BASEURL=http://domserver/
+      - JUDGEDAEMON_USERNAME=judgehost
+      - JUDGEDAEMON_PASSWORD=gq/wHHOspargWSEex75AMGdssqeCu0fW
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+
+volumes:
+  mariadb_data:
