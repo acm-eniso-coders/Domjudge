@@ -37,7 +37,7 @@ services:
     environment:
       - DOMSERVER_BASEURL=http://domserver/
       - JUDGEDAEMON_USERNAME=judgehost
-      - JUDGEDAEMON_PASSWORD=gq/wHHOspargWSEex75AMGdssqeCu0fW
+      - JUDGEDAEMON_PASSWORD=kRKKk2lrPjmzRtFFzmgSHma8LEv6ngBH
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
 
