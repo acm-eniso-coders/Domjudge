@@ -1,1 +1,2 @@
 sed -i 's/JUDGEDAEMON_PASSWORD=.*/JUDGEDAEMON_PASSWORD=kRKKk2lrPjmzRtFFzmgSHma8LEv6ngBH/' docker-compose.yml
+ admin / NrM9BBfWVN9CbUCH_DKoJ84ORq3Yr7wl
