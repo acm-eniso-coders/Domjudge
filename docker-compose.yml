@@ -8,7 +8,7 @@ services:
       - MYSQL_USER=domjudge
       - MYSQL_PASSWORD=djpassword
       - MYSQL_DATABASE=domjudge
-    command: --max-connections=1000 --max-allowed-packet=512M
+    command: --max-connections=1000 --max-allowed-packet=512M --innodb_snapshot_isolation=OFF
     volumes:
       - mariadb_data:/var/lib/mysql
 
@@ -32,12 +32,15 @@ services:
     container_name: domjudge-judgehost
     restart: always
     privileged: true
+    cgroup: host
+    hostname: judgehost-0
     depends_on:
       - domserver
     environment:
       - DOMSERVER_BASEURL=http://domserver/
       - JUDGEDAEMON_USERNAME=judgehost
-      - JUDGEDAEMON_PASSWORD=kRKKk2lrPjmzRtFFzmgSHma8LEv6ngBH
+      - JUDGEDAEMON_PASSWORD=ETjeb4kj+db63mQdf94keW6YkEGkqh8O
+      - DAEMON_ID=0
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
 
