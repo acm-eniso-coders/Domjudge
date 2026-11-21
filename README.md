@@ -21,7 +21,7 @@ Plateforme de concours de programmation basée sur [DOMjudge](https://www.domjud
 ### 1. Cloner le projet
 
 ```bash
-git clone <url-du-depot>
+git clone (https://github.com/acm-eniso-coders/Domjudge.git)
 cd code-clash-domjudge
 ```
 
